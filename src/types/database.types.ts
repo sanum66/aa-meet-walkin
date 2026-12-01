@@ -36,6 +36,8 @@ export interface Event {
   event_time: string | null;
   description: string | null;
   is_active: boolean;
+  /** Desk volunteer PIN (organizers only; undefined until migration 003 runs) */
+  desk_pin?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -96,6 +98,10 @@ export interface EventRegistration {
   payment_mode: PaymentMode | null;
   payment_confirmed: boolean;
   utr_last4: string | null;
+  /** Set when the UPI payment went through Zoho Payments (migration 004). */
+  payment_gateway?: "ZOHO" | null;
+  zoho_payment_link_id?: string | null;
+  zoho_payment_id?: string | null;
   paid_at: string | null;
   checked_in_at: string;
   created_at: string;
@@ -150,5 +156,7 @@ export interface CsvImportSummary {
   totalRows: number;
   importedCount: number;
   skippedCount: number;
+  /** Pre-registrations matched to an association member during import */
+  linkedMembersCount?: number;
   errors: string[];
 }
